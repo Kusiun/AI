@@ -1,735 +1,343 @@
-
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Интернет-магазин — DEMO</title>
-
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        background: #09090f;
-        color: #ffffff;
-        line-height: 1.6;
-    }
-
-    .container {
-        width: 90%;
-        max-width: 1200px;
-        margin: auto;
-    }
-
-    .demo {
-        background: #1d1730;
-        color: #b5a3ed;
-        text-align: center;
-        padding: 8px;
-        font-size: 11px;
-        letter-spacing: 3px;
-    }
-
-    header {
-        background: #101018;
-        border-bottom: 1px solid #ffffff15;
-    }
-
-    .navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 25px 0;
-    }
-
-    .logo {
-        font-size: 22px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        color: #b5a3ed;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 25px;
-        color: #9999aa;
-        font-size: 14px;
-    }
-
-    button {
-        background: #8055ed;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 13px 25px;
-        font-size: 14px;
-    }
-
-    .outline {
-        background: transparent;
-        border: 1px solid #ffffff30;
-    }
-
-    .hero {
-        padding: 110px 20px;
-        text-align: center;
-        background: radial-gradient(
-            ellipse at center,
-            #30204e,
-            #09090f 75%
-        );
-    }
-
-    .label {
-        display: inline-block;
-        padding: 6px 15px;
-        border: 1px solid #a78bfa40;
-        border-radius: 20px;
-        color: #b5a3ed;
-        font-size: 11px;
-        letter-spacing: 2px;
-        margin-bottom: 20px;
-    }
-
-    .hero h1 {
-        font-size: clamp(32px, 6vw, 65px);
-        line-height: 1.2;
-        margin-bottom: 25px;
-    }
-
-    .hero p {
-        color: #9999aa;
-        max-width: 600px;
-        margin: 0 auto 30px;
-    }
-
-    .actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        text-align: center;
-        padding: 30px 0;
-        border-top: 1px solid #ffffff15;
-        border-bottom: 1px solid #ffffff15;
-        gap: 20px;
-    }
-
-    .stats h2 {
-        font-size: 28px;
-        color: #b5a3ed;
-    }
-
-    .stats p {
-        font-size: 13px;
-        color: #9999aa;
-    }
-
-    section {
-        padding: 70px 0;
-    }
-
-    .section-title {
-        text-align: center;
-        margin-bottom: 40px;
-    }
-
-    .section-title h2 {
-        font-size: 34px;
-        margin-bottom: 10px;
-    }
-
-    .section-title p {
-        color: #9999aa;
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-
-    .card {
-        background: #12121c;
-        border: 1px solid #ffffff15;
-        border-radius: 16px;
-        padding: 28px;
-    }
-
-    .number {
-        color: #b5a3ed;
-        font-size: 13px;
-        letter-spacing: 3px;
-        margin-bottom: 20px;
-    }
-
-    .card h3 {
-        font-size: 21px;
-        margin-bottom: 15px;
-    }
-
-    .card p {
-        color: #9999aa;
-        font-size: 14px;
-    }
-
-    .placeholder {
-        background: #ffffff08;
-        border-radius: 4px;
-        height: 9px;
-        margin-top: 12px;
-    }
-
-    .short {
-        width: 65%;
-    }
-
-    .catalog {
-        background: #0d0d16;
-    }
-
-    .product {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .product.selected {
-        border-color: #8055ed;
-        background: #1c172b;
-    }
-
-    .price {
-        font-size: 28px;
-        color: #b5a3ed;
-        margin: 25px 0;
-        font-weight: bold;
-    }
-
-    .product ul {
-        list-style: none;
-        margin-bottom: 25px;
-    }
-
-    .product li {
-        color: #9999aa;
-        padding: 12px 0;
-        border-bottom: 1px solid #ffffff10;
-        font-size: 14px;
-    }
-
-    .product button {
-        width: 100%;
-        margin-top: auto;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-        border: 1px solid #ffffff15;
-        border-radius: 12px;
-    }
-
-    table {
-        width: 100%;
-        min-width: 550px;
-        border-collapse: collapse;
-        background: #12121c;
-    }
-
-    th, td {
-        padding: 20px;
-        text-align: center;
-        border-bottom: 1px solid #ffffff10;
-    }
-
-    th {
-        background: #20192f;
-        color: #b5a3ed;
-    }
-
-    td {
-        color: #9999aa;
-        font-size: 14px;
-    }
-
-    td:first-child {
-        text-align: left;
-    }
-
-    .faq {
-        max-width: 800px;
-        margin: auto;
-    }
-
-    .question {
-        background: #12121c;
-        border: 1px solid #ffffff15;
-        border-radius: 10px;
-        padding: 20px;
-        margin-bottom: 12px;
-    }
-
-    .question p {
-        color: #9999aa;
-        margin-top: 10px;
-        font-size: 14px;
-    }
-
-    .banner {
-        text-align: center;
-        background: linear-gradient(
-            120deg, #25153e, #121225
-        );
-        border: 1px solid #8055ed40;
-        border-radius: 20px;
-        padding: 50px 20px;
-    }
-
-    .banner p {
-        color: #9999aa;
-        margin: 15px 0 25px;
-    }
-
-    footer {
-        background: #101018;
-        border-top: 1px solid #ffffff15;
-        padding: 40px 0;
-    }
-
-    .footer-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-    }
-
-    footer h3 {
-        font-size: 16px;
-        margin-bottom: 15px;
-    }
-
-    footer p {
-        color: #9999aa;
-        font-size: 14px;
-        margin-bottom: 8px;
-    }
-
-    .copyright {
-        text-align: center;
-        color: #777788;
-        border-top: 1px solid #ffffff15;
-        padding-top: 25px;
-        margin-top: 30px;
-        font-size: 12px;
-    }
-
-    @media (max-width: 800px) {
-        .grid, .footer-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .stats {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .navbar {
-            justify-content: center;
-        }
-
-        nav {
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .hero {
-            padding: 70px 20px;
-        }
-
-        section {
-            padding: 45px 0;
-        }
-    }
-</style>
-</head>
-
-<body>
-
-<div class="demo">
-    DEMO VERSION / ПРОТОТИП САЙТА
-</div>
-
-<!-- Шапка сайта -->
-
-<header>
-    <div class="container navbar">
-        <div class="logo">[ ЛОГОТИП ]</div>
-
-        <nav>
-            <span>Главная</span>
-            <span>О продукте</span>
-            <span>Каталог</span>
-            <span>Контакты</span>
-        </nav>
-
-        <button type="button">Корзина</button>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   NEURO — умные очки
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="wrap">
+    <div class="logo">
+     <svg aria-hidden="true" fill="none" viewbox="0 0 48 48">
+      <rect fill="#211936" height="46" rx="13" stroke="#9b7cf4" width="46" x="1" y="1">
+      </rect>
+      <path d="M12 34V14L36 34V14" stroke="#c5b2ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      </path>
+      <circle cx="36" cy="14" fill="white" r="3">
+      </circle>
+     </svg>
+     NEURO
     </div>
-</header>
-
-<!-- Главный экран -->
-
-<main>
-
-<section class="hero">
-    <div class="container">
-        <div class="label">
-            [ ДОПОЛНИТЕЛЬНАЯ НАДПИСЬ ]
-        </div>
-
-        <h1>
-            [ Главный заголовок ]<br>
-            [ Название продукта ]
-        </h1>
-
-        <p>
-            Здесь будет размещено основное описание
-            продукта, его назначение и краткая информация
-            для потенциальных покупателей.
-        </p>
-
-        <div class="actions">
-            <button type="button">
-                Основная кнопка
-            </button>
-
-            <button type="button" class="outline">
-                Дополнительная кнопка
-            </button>
-        </div>
+    <nav>
+     <button class="active" data-tab="home">
+      Главная
+     </button>
+     <button data-tab="catalog">
+      Каталог
+     </button>
+     <button data-tab="delivery">
+      Доставка
+     </button>
+     <button id="contactsBtn">
+      Контакты
+     </button>
+    </nav>
+    <button id="cartBtn">
+     Корзина (0)
+    </button>
+   </div>
+  </header>
+  <main class="wrap">
+   <div class="page" id="home">
+    <section class="hero">
+     <div>
+      <small>
+       NEURO VISION / SMART RING
+      </small>
+      <h1>
+       Мир перед глазами.
+       <br/>
+       Контроль в твоих руках.
+      </h1>
+      <p>
+       ИИ-очки NEURO Vision помогают получать информацию, переводить речь и взаимодействовать с цифровым миром. Управляйте интерфейсом лёгкими движениями пальца с помощью кольца NEURO Ring.
+      </p>
+      <button data-action="catalog">
+       Перейти в каталог
+      </button>
+     </div>
+     <img alt="Концепт очков и кольца" src="images/product-01.jpg"/>
+    </section>
+    <section>
+     <h2>
+      Характеристики
+     </h2>
+     <div class="specs">
+      <div class="card">
+       <strong>
+        12 Мп
+       </strong>
+       <p>
+        Камера
+       </p>
+      </div>
+      <div class="card">
+       <strong>
+        8 ч
+       </strong>
+       <p>
+        Работа очков
+       </p>
+      </div>
+      <div class="card">
+       <strong>
+        40+
+       </strong>
+       <p>
+        Языков перевода
+       </p>
+      </div>
+      <div class="card">
+       <strong>
+        Bluetooth
+       </strong>
+       <p>
+        Связь с кольцом
+       </p>
+      </div>
+     </div>
+    </section>
+    <section>
+     <h2>
+      Управление одним кольцом
+     </h2>
+     <div class="grid">
+      <div class="card">
+       <small>
+        01
+       </small>
+       <h3>
+        Касание
+       </h3>
+       <p>
+        Выбор пункта меню и подтверждение действия.
+       </p>
+      </div>
+      <div class="card">
+       <small>
+        02
+       </small>
+       <h3>
+        Свайп
+       </h3>
+       <p>
+        Прокрутка интерфейса и переключение экранов.
+       </p>
+      </div>
+      <div class="card">
+       <small>
+        03
+       </small>
+       <h3>
+        Удержание
+       </h3>
+       <p>
+        Вызов ИИ-помощника.
+       </p>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div class="page" hidden="" id="catalog">
+    <section>
+     <small>
+      МАГАЗИН NEURO
+     </small>
+     <h2>
+      Каталог
+     </h2>
+     <div class="filters">
+      <input aria-label="Поиск товаров" id="search" placeholder="Поиск товаров..." type="search"/>
+      <select aria-label="Категория" id="category">
+       <option>
+        Все товары
+       </option>
+       <option>
+        ИИ-очки
+       </option>
+       <option>
+        Умное кольцо
+       </option>
+       <option>
+        Комплект
+       </option>
+       <option>
+        Зарядки
+       </option>
+       <option>
+        Аксессуары
+       </option>
+      </select>
+     </div>
+     <p id="results" role="status">
+     </p>
+     <div class="grid" id="products">
+     </div>
+    </section>
+   </div>
+   <div class="page" hidden="" id="delivery">
+    <section>
+     <small>
+      СЕРВИС NEURO
+     </small>
+     <h2>
+      Доставка и оплата
+     </h2>
+     <div class="grid">
+      <div class="card">
+       <h3>
+        Курьерская доставка
+       </h3>
+       <p>
+        Предполагаемый срок: 2–5 рабочих дней. Стоимость от 5 €.
+       </p>
+      </div>
+      <div class="card">
+       <h3>
+        Пункты выдачи
+       </h3>
+       <p>
+        Получение заказа в удобном пункте выдачи. Ориентировочно 3–7 дней.
+       </p>
+      </div>
+      <div class="card">
+       <h3>
+        Бесплатная доставка
+       </h3>
+       <p>
+        Для заказов от 150 € в пределах зоны обслуживания.
+       </p>
+      </div>
+      <div class="card">
+       <h3>
+        Оплата
+       </h3>
+       <p>
+        Планируется оплата банковской картой при оформлении заказа.
+       </p>
+      </div>
+      <div class="card">
+       <h3>
+        Гарантия
+       </h3>
+       <p>
+        Предлагаемая гарантия на устройства — 12 месяцев.
+       </p>
+      </div>
+      <div class="card">
+       <h3>
+        Возврат
+       </h3>
+       <p>
+        Условия возврата будут опубликованы перед запуском продаж.
+       </p>
+      </div>
+     </div>
+     <p class="note">
+      Условия демонстрационные; реальные отправления и платежи не выполняются.
+     </p>
+    </section>
+   </div>
+  </main>
+  <footer id="contacts">
+   <div class="wrap">
+    <div class="footer-main">
+     <div>
+      <div class="logo">
+       <svg aria-hidden="true" fill="none" viewbox="0 0 48 48">
+        <rect fill="#211936" height="46" rx="13" stroke="#9b7cf4" width="46" x="1" y="1">
+        </rect>
+        <path d="M12 34V14L36 34V14" stroke="#c5b2ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        </path>
+        <circle cx="36" cy="14" fill="white" r="3">
+        </circle>
+       </svg>
+       NEURO
+      </div>
+      <p>
+       Умные технологии. Свобода движений.
+       <br/>
+       ИИ-очки и аксессуары нового поколения.
+      </p>
+      <span class="footer-tag">
+       VISION · RING · ACCESSORIES
+      </span>
+     </div>
+     <div>
+      <h3>
+       Магазин
+      </h3>
+      <button data-action="home">
+       Главная
+      </button>
+      <button data-action="catalog">
+       Каталог
+      </button>
+      <button data-action="delivery">
+       Доставка и оплата
+      </button>
+      <button data-action="accessories">
+       Аксессуары
+      </button>
+     </div>
+     <div>
+      <h3>
+       Поддержка
+      </h3>
+      <button data-action="delivery">
+       Гарантия и возврат
+      </button>
+      <button data-action="cart">
+       Моя корзина
+      </button>
+     </div>
+     <div>
+      <h3>
+       Контакты
+      </h3>
+      <a href="mailto:support@neuro.example">
+       support@neuro.example
+      </a>
+      <a href="tel:+79876543210">
+       +7 987 654 32 10
+      </a>
+      <p>
+       Москва, Лужнецкий проезд, 2
+      </p>
+     </div>
     </div>
-</section>
-
-<!-- Основные показатели -->
-
-<div class="container stats">
-    <div>
-        <h2>—</h2>
-        <p>Показатель 1</p>
+    <div class="footer-bottom">
+     <span>
+      © 2026 NEURO. Итернет-магазин.
+     </span>
+     <button data-action="top">
+      Наверх ↑
+     </button>
     </div>
-
-    <div>
-        <h2>—</h2>
-        <p>Показатель 2</p>
-    </div>
-
-    <div>
-        <h2>—</h2>
-        <p>Показатель 3</p>
-    </div>
-
-    <div>
-        <h2>—</h2>
-        <p>Показатель 4</p>
-    </div>
-</div>
-
-<!-- Преимущества -->
-
-<section>
-    <div class="container">
-
-        <div class="section-title">
-            <div class="label">ИНФОРМАЦИОННЫЙ БЛОК</div>
-            <h2>Преимущества продукта</h2>
-            <p>Здесь будет описание возможностей ИИ-очков.</p>
-        </div>
-
-        <div class="grid">
-
-            <div class="card">
-                <div class="number">01</div>
-                <h3>[ Преимущество 1 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-            <div class="card">
-                <div class="number">02</div>
-                <h3>[ Преимущество 2 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-            <div class="card">
-                <div class="number">03</div>
-                <h3>[ Преимущество 3 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-            <div class="card">
-                <div class="number">04</div>
-                <h3>[ Преимущество 4 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-            <div class="card">
-                <div class="number">05</div>
-                <h3>[ Преимущество 5 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-            <div class="card">
-                <div class="number">06</div>
-                <h3>[ Преимущество 6 ]</h3>
-                <p>Описание преимущества.</p>
-                <div class="placeholder"></div>
-                <div class="placeholder short"></div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Каталог товаров -->
-
-<section class="catalog">
-    <div class="container">
-
-        <div class="section-title">
-            <div class="label">ТОВАРНЫЙ БЛОК</div>
-            <h2>Каталог продукции</h2>
-            <p>Здесь будут представлены модели ИИ-очков.</p>
-        </div>
-
-        <div class="grid">
-
-            <div class="card product">
-                <div class="number">ТОВАР 01</div>
-                <h3>[ Название модели ]</h3>
-                <p>Краткое описание товара.</p>
-
-                <div class="price">[ Цена ]</div>
-
-                <ul>
-                    <li>Характеристика 1</li>
-                    <li>Характеристика 2</li>
-                    <li>Характеристика 3</li>
-                    <li>Характеристика 4</li>
-                    <li>Характеристика 5</li>
-                </ul>
-
-                <button type="button" class="outline">
-                    Кнопка покупки
-                </button>
-            </div>
-
-            <div class="card product selected">
-                <div class="number">ТОВАР 02</div>
-                <h3>[ Название модели ]</h3>
-                <p>Краткое описание товара.</p>
-
-                <div class="price">[ Цена ]</div>
-
-                <ul>
-                    <li>Характеристика 1</li>
-                    <li>Характеристика 2</li>
-                    <li>Характеристика 3</li>
-                    <li>Характеристика 4</li>
-                    <li>Характеристика 5</li>
-                </ul>
-
-                <button type="button">
-                    Кнопка покупки
-                </button>
-            </div>
-
-            <div class="card product">
-                <div class="number">ТОВАР 03</div>
-                <h3>[ Название модели ]</h3>
-                <p>Краткое описание товара.</p>
-
-                <div class="price">[ Цена ]</div>
-
-                <ul>
-                    <li>Характеристика 1</li>
-                    <li>Характеристика 2</li>
-                    <li>Характеристика 3</li>
-                    <li>Характеристика 4</li>
-                    <li>Характеристика 5</li>
-                </ul>
-
-                <button type="button" class="outline">
-                    Кнопка покупки
-                </button>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Сравнение моделей -->
-
-<section>
-    <div class="container">
-
-        <div class="section-title">
-            <h2>Сравнение моделей</h2>
-            <p>Таблица технических характеристик.</p>
-        </div>
-
-        <div class="table-wrapper">
-            <table>
-                <tr>
-                    <th>Параметр</th>
-                    <th>Модель 1</th>
-                    <th>Модель 2</th>
-                    <th>Модель 3</th>
-                </tr>
-                <tr>
-                    <td>Характеристика 1</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                </tr>
-                <tr>
-                    <td>Характеристика 2</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                </tr>
-                <tr>
-                    <td>Характеристика 3</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                </tr>
-                <tr>
-                    <td>Характеристика 4</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                </tr>
-                <tr>
-                    <td>Стоимость</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-</section>
-
-<!-- Частые вопросы -->
-
-<section>
-    <div class="container">
-
-        <div class="section-title">
-            <h2>Частые вопросы</h2>
-            <p>Информационный раздел для покупателей.</p>
-        </div>
-
-        <div class="faq">
-
-            <div class="question">
-                <strong>[ Вопрос 1 ]</strong>
-                <p>Здесь будет размещён ответ.</p>
-            </div>
-
-            <div class="question">
-                <strong>[ Вопрос 2 ]</strong>
-                <p>Здесь будет размещён ответ.</p>
-            </div>
-
-            <div class="question">
-                <strong>[ Вопрос 3 ]</strong>
-                <p>Здесь будет размещён ответ.</p>
-            </div>
-
-            <div class="question">
-                <strong>[ Вопрос 4 ]</strong>
-                <p>Здесь будет размещён ответ.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Рекламный блок -->
-
-<section>
-    <div class="container banner">
-        <div class="label">РЕКЛАМНЫЙ БЛОК</div>
-
-        <h2>[ Заголовок предложения ]</h2>
-
-        <p>
-            Место для рекламного текста,
-            специального предложения или акции.
-        </p>
-
-        <button type="button">Кнопка действия</button>
-    </div>
-</section>
-
-</main>
-
-<!-- Нижняя часть сайта -->
-
-<footer>
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div>
-                <h3>[ Название компании ]</h3>
-                <p>Краткая информация о компании.</p>
-                <p>Дополнительное описание.</p>
-            </div>
-
-            <div>
-                <h3>Информация</h3>
-                <p>О компании</p>
-                <p>Доставка и оплата</p>
-                <p>Гарантия и возврат</p>
-                <p>Документы</p>
-            </div>
-
-            <div>
-                <h3>Контакты</h3>
-                <p>[ Номер телефона ]</p>
-                <p>[ Электронная почта ]</p>
-                <p>[ Адрес ]</p>
-                <p>[ Социальные сети ]</p>
-            </div>
-
-        </div>
-
-        <div class="copyright">
-            DEMO VERSION — Сайт находится в разработке
-        </div>
-
-    </div>
-</footer>
-
-</body>
+   </div>
+  </footer>
+  <dialog id="cart">
+   <h2>
+    Корзина
+   </h2>
+   <div id="items">
+   </div>
+   <p id="total">
+   </p>
+   <button data-action="close">
+    Закрыть
+   </button>
+   <p class="note">
+    Демонстрационная корзина, без оплаты.
+   </p>
+  </dialog>
+  <script defer="" src="products.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </body>
 </html>
